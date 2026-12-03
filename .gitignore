@@ -1,0 +1,17 @@
+bin/
+obj/
+.idea/
+.vs/
+*.user
+
+# local data
+uploads/
+tessdata/
+*.log
+
+# secrets
+appsettings.Local.json
+.env
+
+# my notes
+notes/

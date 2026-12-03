@@ -1,0 +1,45 @@
+@host = http://localhost:5080
+
+GET {{host}}/health
+
+###
+
+# upload a pdf. change the path to any pdf on your machine.
+# @name upload
+POST {{host}}/documents
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="invoice.pdf"
+Content-Type: application/pdf
+
+< ./samples/invoice.pdf
+--boundary--
+
+###
+
+# status, error and extracted pages (processing takes a couple of seconds)
+GET {{host}}/documents/{{upload.response.body.$.id}}
+
+###
+
+GET {{host}}/documents
+
+###
+
+GET {{host}}/documents?status=Failed
+
+###
+
+# unsupported file type -> 400
+POST {{host}}/documents
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="notes.txt"
+Content-Type: text/plain
+
+hello
+--boundary--
+
+###
