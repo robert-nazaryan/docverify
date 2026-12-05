@@ -1,0 +1,394 @@
+[
+  {
+    "id": "invoice-01",
+    "invoice_number": "INV-2026-8541",
+    "date": "2026-11-04",
+    "date_text": "04.11.2026",
+    "vendor": "Blue Ridge Consulting",
+    "currency": "USD",
+    "subtotal": "1205.00",
+    "tax": "241.00",
+    "total": "1446.00",
+    "line_items": [
+      {
+        "description": "Office chair",
+        "quantity": 4,
+        "unit_price": "189.50",
+        "amount": "758.00"
+      },
+      {
+        "description": "Cloud server, monthly",
+        "quantity": 3,
+        "unit_price": "149.00",
+        "amount": "447.00"
+      }
+    ],
+    "files": {
+      "pdf": "invoice-01.pdf",
+      "scan": "invoice-01-scan.pdf"
+    }
+  },
+  {
+    "id": "invoice-02",
+    "invoice_number": "INV-2026-9912",
+    "date": "2026-02-10",
+    "date_text": "February 10, 2026",
+    "vendor": "Kessler Bürotechnik GmbH",
+    "currency": "GBP",
+    "subtotal": "6047.51",
+    "tax": "423.33",
+    "total": "6470.84",
+    "line_items": [
+      {
+        "description": "Consulting hours",
+        "quantity": 5,
+        "unit_price": "95.00",
+        "amount": "475.00"
+      },
+      {
+        "description": "Software license, annual",
+        "quantity": 9,
+        "unit_price": "480.00",
+        "amount": "4320.00"
+      },
+      {
+        "description": "Printer paper A4, 500 sheets",
+        "quantity": 3,
+        "unit_price": "4.20",
+        "amount": "12.60"
+      },
+      {
+        "description": "USB-C docking station",
+        "quantity": 9,
+        "unit_price": "129.99",
+        "amount": "1169.91"
+      },
+      {
+        "description": "Business cards, 250 pcs",
+        "quantity": 2,
+        "unit_price": "35.00",
+        "amount": "70.00"
+      }
+    ],
+    "files": {
+      "pdf": "invoice-02.pdf",
+      "scan": "invoice-02-scan.jpg"
+    }
+  },
+  {
+    "id": "invoice-03",
+    "invoice_number": "INV-2026-6003",
+    "date": "2026-09-05",
+    "date_text": "2026-09-05",
+    "vendor": "Atlas Cloud Services",
+    "currency": "EUR",
+    "subtotal": "4939.55",
+    "tax": "493.96",
+    "total": "5433.51",
+    "line_items": [
+      {
+        "description": "Office chair",
+        "quantity": 11,
+        "unit_price": "189.50",
+        "amount": "2084.50"
+      },
+      {
+        "description": "Cloud server, monthly",
+        "quantity": 11,
+        "unit_price": "149.00",
+        "amount": "1639.00"
+      },
+      {
+        "description": "USB-C docking station",
+        "quantity": 5,
+        "unit_price": "129.99",
+        "amount": "649.95"
+      },
+      {
+        "description": "Toner cartridge black",
+        "quantity": 9,
+        "unit_price": "62.90",
+        "amount": "566.10"
+      }
+    ],
+    "files": {
+      "pdf": "invoice-03.pdf",
+      "scan": "invoice-03-scan.pdf"
+    }
+  },
+  {
+    "id": "invoice-04",
+    "invoice_number": "INV-2026-6724",
+    "date": "2026-08-02",
+    "date_text": "02.08.2026",
+    "vendor": "Greenleaf Office Co",
+    "currency": "USD",
+    "subtotal": "6638.20",
+    "tax": "1261.26",
+    "total": "7899.46",
+    "line_items": [
+      {
+        "description": "Toner cartridge black",
+        "quantity": 8,
+        "unit_price": "62.90",
+        "amount": "503.20"
+      },
+      {
+        "description": "Software license, annual",
+        "quantity": 11,
+        "unit_price": "480.00",
+        "amount": "5280.00"
+      },
+      {
+        "description": "Consulting hours",
+        "quantity": 9,
+        "unit_price": "95.00",
+        "amount": "855.00"
+      }
+    ],
+    "files": {
+      "pdf": "invoice-04.pdf",
+      "scan": "invoice-04-scan.jpg"
+    }
+  },
+  {
+    "id": "invoice-05",
+    "invoice_number": "INV-2026-7205",
+    "date": "2026-10-10",
+    "date_text": "October 10, 2026",
+    "vendor": "Vega Print & Design",
+    "currency": "GBP",
+    "subtotal": "1781.30",
+    "tax": "356.26",
+    "total": "2137.56",
+    "line_items": [
+      {
+        "description": "Cloud server, monthly",
+        "quantity": 9,
+        "unit_price": "149.00",
+        "amount": "1341.00"
+      },
+      {
+        "description": "Toner cartridge black",
+        "quantity": 7,
+        "unit_price": "62.90",
+        "amount": "440.30"
+      }
+    ],
+    "files": {
+      "pdf": "invoice-05.pdf",
+      "scan": "invoice-05-scan.pdf"
+    }
+  },
+  {
+    "id": "invoice-06",
+    "invoice_number": "INV-2026-1706",
+    "date": "2026-10-23",
+    "date_text": "2026-10-23",
+    "vendor": "Northwind Supplies Ltd",
+    "currency": "EUR",
+    "subtotal": "2479.22",
+    "tax": "173.55",
+    "total": "2652.77",
+    "line_items": [
+      {
+        "description": "Toner cartridge black",
+        "quantity": 12,
+        "unit_price": "62.90",
+        "amount": "754.80"
+      },
+      {
+        "description": "USB-C docking station",
+        "quantity": 8,
+        "unit_price": "129.99",
+        "amount": "1039.92"
+      },
+      {
+        "description": "Business cards, 250 pcs",
+        "quantity": 9,
+        "unit_price": "35.00",
+        "amount": "315.00"
+      },
+      {
+        "description": "Consulting hours",
+        "quantity": 1,
+        "unit_price": "95.00",
+        "amount": "95.00"
+      },
+      {
+        "description": "Desk lamp LED",
+        "quantity": 10,
+        "unit_price": "27.45",
+        "amount": "274.50"
+      }
+    ],
+    "files": {
+      "pdf": "invoice-06.pdf",
+      "scan": "invoice-06-scan.jpg"
+    }
+  },
+  {
+    "id": "invoice-07",
+    "invoice_number": "INV-2026-5187",
+    "date": "2026-08-01",
+    "date_text": "01.08.2026",
+    "vendor": "Blue Ridge Consulting",
+    "currency": "USD",
+    "subtotal": "3586.79",
+    "tax": "358.68",
+    "total": "3945.47",
+    "line_items": [
+      {
+        "description": "Network cable 5m",
+        "quantity": 8,
+        "unit_price": "6.80",
+        "amount": "54.40"
+      },
+      {
+        "description": "Cloud server, monthly",
+        "quantity": 12,
+        "unit_price": "149.00",
+        "amount": "1788.00"
+      },
+      {
+        "description": "Toner cartridge black",
+        "quantity": 5,
+        "unit_price": "62.90",
+        "amount": "314.50"
+      },
+      {
+        "description": "USB-C docking station",
+        "quantity": 11,
+        "unit_price": "129.99",
+        "amount": "1429.89"
+      }
+    ],
+    "files": {
+      "pdf": "invoice-07.pdf",
+      "scan": "invoice-07-scan.pdf"
+    }
+  },
+  {
+    "id": "invoice-08",
+    "invoice_number": "INV-2026-2258",
+    "date": "2026-02-03",
+    "date_text": "February 3, 2026",
+    "vendor": "Kessler Bürotechnik GmbH",
+    "currency": "GBP",
+    "subtotal": "3837.11",
+    "tax": "729.05",
+    "total": "4566.16",
+    "line_items": [
+      {
+        "description": "Toner cartridge black",
+        "quantity": 10,
+        "unit_price": "62.90",
+        "amount": "629.00"
+      },
+      {
+        "description": "USB-C docking station",
+        "quantity": 9,
+        "unit_price": "129.99",
+        "amount": "1169.91"
+      },
+      {
+        "description": "Consulting hours",
+        "quantity": 9,
+        "unit_price": "95.00",
+        "amount": "855.00"
+      },
+      {
+        "description": "Office chair",
+        "quantity": 6,
+        "unit_price": "189.50",
+        "amount": "1137.00"
+      },
+      {
+        "description": "Printer paper A4, 500 sheets",
+        "quantity": 11,
+        "unit_price": "4.20",
+        "amount": "46.20"
+      }
+    ],
+    "files": {
+      "pdf": "invoice-08.pdf",
+      "scan": "invoice-08-scan.jpg"
+    }
+  },
+  {
+    "id": "invoice-09",
+    "invoice_number": "INV-2026-7929",
+    "date": "2026-03-06",
+    "date_text": "2026-03-06",
+    "vendor": "Atlas Cloud Services",
+    "currency": "EUR",
+    "subtotal": "3551.80",
+    "tax": "710.36",
+    "total": "4262.16",
+    "line_items": [
+      {
+        "description": "Network cable 5m",
+        "quantity": 1,
+        "unit_price": "6.80",
+        "amount": "6.80"
+      },
+      {
+        "description": "Consulting hours",
+        "quantity": 7,
+        "unit_price": "95.00",
+        "amount": "665.00"
+      },
+      {
+        "description": "Software license, annual",
+        "quantity": 6,
+        "unit_price": "480.00",
+        "amount": "2880.00"
+      }
+    ],
+    "files": {
+      "pdf": "invoice-09.pdf",
+      "scan": "invoice-09-scan.pdf"
+    }
+  },
+  {
+    "id": "invoice-10",
+    "invoice_number": "INV-2026-95110",
+    "date": "2026-08-15",
+    "date_text": "15.08.2026",
+    "vendor": "Greenleaf Office Co",
+    "currency": "USD",
+    "subtotal": "573.35",
+    "tax": "40.13",
+    "total": "613.48",
+    "line_items": [
+      {
+        "description": "Consulting hours",
+        "quantity": 3,
+        "unit_price": "95.00",
+        "amount": "285.00"
+      },
+      {
+        "description": "Desk lamp LED",
+        "quantity": 7,
+        "unit_price": "27.45",
+        "amount": "192.15"
+      },
+      {
+        "description": "Network cable 5m",
+        "quantity": 9,
+        "unit_price": "6.80",
+        "amount": "61.20"
+      },
+      {
+        "description": "Business cards, 250 pcs",
+        "quantity": 1,
+        "unit_price": "35.00",
+        "amount": "35.00"
+      }
+    ],
+    "files": {
+      "pdf": "invoice-10.pdf",
+      "scan": "invoice-10-scan.jpg"
+    }
+  }
+]

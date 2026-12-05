@@ -18,6 +18,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             // store as text, easier to read in the db than ints
             e.Property(d => d.Status).HasConversion<string>().HasMaxLength(20);
             e.HasIndex(d => d.Status);
+            e.Property(d => d.ExtractionJson).HasColumnType("jsonb");
+            // default so the migration works on a table that already has rows
+            e.Property(d => d.ReviewReasons).HasDefaultValueSql("'{}'");
             e.HasMany(d => d.Pages).WithOne().HasForeignKey(p => p.DocumentId).OnDelete(DeleteBehavior.Cascade);
         });
 

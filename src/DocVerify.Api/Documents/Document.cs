@@ -14,6 +14,11 @@ public class Document
 
     public List<DocumentPage> Pages { get; set; } = [];
 
+    // ExtractedInvoice as json, null if the llm gave no usable answer
+    public string? ExtractionJson { get; set; }
+    public List<string> ReviewReasons { get; set; } = [];
+    public DateTime? ReviewedAt { get; set; }
+
     // called after a failed processing attempt. Attempts is already incremented when the document is claimed.
     public void RegisterFailure(string error, int maxAttempts, DateTime now)
     {

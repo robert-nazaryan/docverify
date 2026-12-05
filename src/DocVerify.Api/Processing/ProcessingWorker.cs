@@ -10,6 +10,7 @@ public class ProcessingWorker(IServiceScopeFactory scopeFactory, IConfiguration 
 {
     private readonly TimeSpan _pollInterval = TimeSpan.FromSeconds(config.GetValue("Processing:PollIntervalSeconds", 2));
     private readonly int _maxAttempts = config.GetValue("Processing:MaxAttempts", 3);
+    private readonly TimeSpan _retryDelay = TimeSpan.FromSeconds(config.GetValue("Processing:RetryDelaySeconds", 20));
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -47,7 +48,12 @@ public class ProcessingWorker(IServiceScopeFactory scopeFactory, IConfiguration 
                 }
 
                 logger.LogWarning(ex, "Processing of document {DocumentId} failed", documentId);
-                await RegisterFailureAsync(documentId.Value, ex.Message);
+                var attempts = await RegisterFailureAsync(documentId.Value, ex.Message);
+
+                // wait before the retry, longer each time. errors are often rate limits (429) from the llm,
+                // an immediate retry would just burn the remaining attempts. one worker, so this pauses the queue.
+                if (attempts is not null)
+                    await DelayIgnoringCancel(_retryDelay * attempts.Value, stoppingToken);
             }
         }
     }
@@ -74,8 +80,9 @@ public class ProcessingWorker(IServiceScopeFactory scopeFactory, IConfiguration 
         return ids.Count > 0 ? ids[0] : null;
     }
 
-    // uses a fresh DbContext: the one from the failed attempt may have half-applied changes tracked
-    private async Task RegisterFailureAsync(Guid documentId, string error)
+    // uses a fresh DbContext: the one from the failed attempt may have half-applied changes tracked.
+    // returns the attempt count if the document goes back to the queue, null if it failed for good.
+    private async Task<int?> RegisterFailureAsync(Guid documentId, string error)
     {
         try
         {
@@ -87,11 +94,16 @@ public class ProcessingWorker(IServiceScopeFactory scopeFactory, IConfiguration 
             await db.SaveChangesAsync();
 
             if (document.Status == DocumentStatus.Failed)
+            {
                 logger.LogWarning("Document {DocumentId} failed after {Attempts} attempts", documentId, document.Attempts);
+                return null;
+            }
+            return document.Attempts;
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Could not save failure for document {DocumentId}", documentId);
+            return null;
         }
     }
 

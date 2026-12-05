@@ -4,22 +4,88 @@ GET {{host}}/health
 
 ###
 
-# upload a pdf. change the path to any pdf on your machine.
+# pdf with a text layer -> pages with source TextLayer
 # @name upload
 POST {{host}}/documents
 Content-Type: multipart/form-data; boundary=boundary
 
 --boundary
-Content-Disposition: form-data; name="file"; filename="invoice.pdf"
+Content-Disposition: form-data; name="file"; filename="invoice-01.pdf"
 Content-Type: application/pdf
 
-< ./samples/invoice.pdf
+< ../../samples/invoice-01.pdf
 --boundary--
 
 ###
 
-# status, error and extracted pages (processing takes a couple of seconds)
+# status, error and extracted pages (processing takes a few seconds, the llm call most of it)
 GET {{host}}/documents/{{upload.response.body.$.id}}
+
+###
+
+# extracted fields with page + quote, summary, review reasons
+GET {{host}}/documents/{{upload.response.body.$.id}}/result
+
+###
+
+# only for status NeedsReview. corrections are optional, an empty body just approves.
+# allowed fields: invoiceNumber, date, vendor, currency, total, tax
+POST {{host}}/documents/{{upload.response.body.$.id}}/review
+Content-Type: application/json
+
+{
+  "corrections": {
+    "vendor": "Kessler Bürotechnik GmbH"
+  }
+}
+
+###
+
+# approve without changes
+POST {{host}}/documents/{{upload.response.body.$.id}}/review
+Content-Type: application/json
+
+{}
+
+###
+
+# scanned pdf (image only) -> source Ocr, with ocrConfidence
+# @name uploadScanPdf
+POST {{host}}/documents
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="invoice-01-scan.pdf"
+Content-Type: application/pdf
+
+< ../../samples/invoice-01-scan.pdf
+--boundary--
+
+###
+
+GET {{host}}/documents/{{uploadScanPdf.response.body.$.id}}
+
+###
+
+# jpg -> always OCR
+# @name uploadJpg
+POST {{host}}/documents
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="invoice-02-scan.jpg"
+Content-Type: image/jpeg
+
+< ../../samples/invoice-02-scan.jpg
+--boundary--
+
+###
+
+GET {{host}}/documents/{{uploadJpg.response.body.$.id}}/result
+
+###
+
+GET {{host}}/documents?status=NeedsReview
 
 ###
 
