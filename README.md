@@ -83,30 +83,6 @@ Tests: `dotnet test` (the OCR test is skipped if `tessdata/` is missing).
 | GET | `/documents/{id}/result` | extracted fields with page and quote, summary, review reasons |
 | POST | `/documents/{id}/review` | for `NeedsReview`: optional corrections of the top-level fields, sets `Done` |
 
-## Evaluation
-
-`python tools/make_samples.py` generates 10 fake invoices, each as a normal PDF and as a "scan"
-(rotated, blurred, noise), plus `expected.json`. `python tools/evaluate.py` uploads all 20 to the running app
-and compares the results. 7 fields per invoice, line items count as one. Model `gemini-3.5-flash`:
-
-| | Processed | Field accuracy | Needs review | Wrong, not flagged | False alarms |
-|---|---|---|---|---|---|
-| pdf | 9/10 | 63/63 (100%) | 0 | 0 | 0 |
-| scan | 7/10 | 48/49 (98%) | 0 | 1 | 0 |
-
-- 4 files failed with 429 from the free Gemini tier, even with 5 attempts and a 30 s pause
-  (raised for this run with `Processing__MaxAttempts` and `Processing__RetryDelaySeconds`).
-  The accuracy is over the processed files only. A full 20/20 run has not been done.
-- The one error not flagged: OCR read "Bürotechnik" as "BRrotechnik", the LLM copied it, and the quote
-  matches the OCR text, so every check passes.
-- An earlier run had 3 false alarms on scans: Tesseract read the amount column apart from its rows.
-  Line item amounts may now also be found elsewhere on the same page; the sum check still catches wrong ones.
-- OCR preprocessing was compared on the 10 scans: deskew helped (85/87 values found vs 80/87 without),
-  binarization made it worse (77-78/87), so the default is grayscale + deskew.
-
-20 generated samples is very little. These numbers show that the pipeline works, not how good it is
-on real invoices.
-
 ## Known limitations
 
 - An OCR error that the LLM copies passes all checks: they compare against the OCR text, not the image.
